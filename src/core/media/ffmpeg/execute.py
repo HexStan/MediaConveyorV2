@@ -45,7 +45,7 @@ _POLL_INTERVAL = 0.5
 _ERROR_TAIL_LINES = 20
 
 
-def _consume_stderr(process: subprocess.Popen[str], lines: queue.Queue[str]) -> None:
+def _consume_stderr(process: subprocess.Popen[bytes], lines: queue.Queue[str]) -> None:
     """逐块读取子进程 stderr，按行拆分后投入队列（在独立线程中运行）。"""
     buffer = ""
     stream = process.stderr
@@ -75,7 +75,7 @@ def _consume_stderr(process: subprocess.Popen[str], lines: queue.Queue[str]) -> 
         lines.put(tail)
 
 
-def _consume_stdout(process: subprocess.Popen[str], blocks: queue.Queue[list[str]]) -> None:
+def _consume_stdout(process: subprocess.Popen[bytes], blocks: queue.Queue[list[str]]) -> None:
     """逐块读取子进程 stdout 的 progress 协议输出（在独立线程中运行）。
 
     以 ``progress=`` 行为块边界把整块行列表投入队列；空行跳过，无

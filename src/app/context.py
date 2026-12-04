@@ -1,6 +1,6 @@
 """应用上下文：通过模块级单例解耦 Logger、StateManager 等运行期单件的传递"""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, ClassVar
 
 from src.app.lifecycle import LifecycleCoordinator
 
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 class AppContext:
-    _instance: AppContext | None = None
+    _instance: ClassVar[AppContext | None] = None
 
     @classmethod
     def init(
