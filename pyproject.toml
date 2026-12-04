@@ -79,7 +79,7 @@ build = [
 # - macOS 可执行文件构建：取 evermeet.cx 上该分支内最新的 release 构建
 #   （构建脚本经 Info API 自动探测）。
 # 升级时仅需修改本值并重新构建；三个消费方读取同一出处。
-ffmpeg_version = "9.0"
+ffmpeg_version = "9.1"
 
 [tool.pytest.ini_options]
 # 测试体系详见 tests/README.md
