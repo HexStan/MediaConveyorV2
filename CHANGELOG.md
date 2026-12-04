@@ -8,6 +8,14 @@
 
 ---
 
+## [0.6.2] - 2026-12-04
+
+### 变更
+
+1. 升级内置 FFmpeg 版本至 9.1。
+
+---
+
 ## [0.6.1] - 2026-11-09
 
 > 由于底层架构完全重写，可能有部分行为变更未在下文中列出。
@@ -138,4 +146,5 @@ ffmpeg_cmd = """
 
 ---
 
+[0.6.2]: https://github.com/HexStan/MediaConveyor/releases/tag/v0.6.2
 [0.6.1]: https://github.com/HexStan/MediaConveyor/releases/tag/v0.6.1
