@@ -48,11 +48,6 @@ def _entry_name():
 
 
 def _run_binary(program_dir, timeout=120):
-    env = os.environ.copy()
-    # 非冻结运行时固定 UTF-8；冻结产物会忽略 PYTHON* 环境变量，
-    # 由入口的 _ensure_utf8_stdio 保证输出编码
-    env["PYTHONIOENCODING"] = "utf-8"
-    env["PYTHONUTF8"] = "1"
     return subprocess.run(
         [os.path.join(program_dir, _entry_name())],
         check=False,
@@ -60,7 +55,6 @@ def _run_binary(program_dir, timeout=120):
         capture_output=True,
         encoding="utf-8",
         errors="replace",
-        env=env,
         timeout=timeout,
     )
 
