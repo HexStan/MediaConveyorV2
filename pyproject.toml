@@ -58,7 +58,7 @@ dev = [
     # Ruff 的扩展默认规则集随版本变化（见 [tool.ruff] 头部注释），钉版本以保证 lint 结果可复现
     "ruff==0.17.6",
     # Pyrefly 的版本策略见下方 [tool.pyrefly] 头部注释
-    "pyrefly==1.5.1",
+    "pyrefly==1.5.2",
     # typeshed 官方存根：psutil / croniter 未自带 py.typed，补齐后参与类型检查
     "types-psutil==7.2.2.20261111",
     "types-croniter==6.2.4.20261118",
