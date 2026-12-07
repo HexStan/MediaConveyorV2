@@ -19,27 +19,30 @@ _SIZE_SHAPE = re.compile(r"\s*\d*\.?\d+\s*[a-zA-Z]*\s*")
 
 _BYTE_SIZE_ADAPTER: TypeAdapter[ByteSize] = TypeAdapter(ByteSize)
 
-# 时长单位 → 秒（大小写不敏感；支持 "1h30m"/"1h 30m" 组合与 "1.5h" 小数）
-_DURATION_UNITS: dict[str, float] = {
-    "s": 1.0,
-    "sec": 1.0,
-    "secs": 1.0,
-    "second": 1.0,
-    "seconds": 1.0,
-    "m": 60.0,
-    "min": 60.0,
-    "mins": 60.0,
-    "minute": 60.0,
-    "minutes": 60.0,
-    "h": 3600.0,
-    "hr": 3600.0,
-    "hrs": 3600.0,
-    "hour": 3600.0,
-    "hours": 3600.0,
-    "d": 86400.0,
-    "day": 86400.0,
-    "days": 86400.0,
-}
+# 时长单位 → 秒（大小写不敏感；支持 "1h30m"/"1h 30m" 组合与 "1.5h" 小数）。
+# frozendict（PEP 814）：加载期定型后只读的单位表，不可变且可哈希
+_DURATION_UNITS: frozendict[str, float] = frozendict(
+    {
+        "s": 1.0,
+        "sec": 1.0,
+        "secs": 1.0,
+        "second": 1.0,
+        "seconds": 1.0,
+        "m": 60.0,
+        "min": 60.0,
+        "mins": 60.0,
+        "minute": 60.0,
+        "minutes": 60.0,
+        "h": 3600.0,
+        "hr": 3600.0,
+        "hrs": 3600.0,
+        "hour": 3600.0,
+        "hours": 3600.0,
+        "d": 86400.0,
+        "day": 86400.0,
+        "days": 86400.0,
+    }
+)
 
 # 时长令牌：数字 + 可选单位，整串必须全部由令牌组成
 _DURATION_TOKEN = re.compile(r"\s*(\d+(?:\.\d+)?)\s*([a-zA-Z]*)\s*")
@@ -50,13 +53,16 @@ _BITRATE_SHAPE = re.compile(
     r"\s*(\d+(?:\.\d+)?)\s*([kmgtpKMGTP]?)\s*(?:bps|ps|b)?\s*", re.IGNORECASE
 )
 
-_BITRATE_MULTIPLIERS: dict[str, float] = {
-    "": 1.0,
-    "k": 1e3,
-    "m": 1e6,
-    "g": 1e9,
-    "t": 1e12,
-}
+# frozendict（PEP 814）：加载期定型后只读的词头倍率表，不可变且可哈希
+_BITRATE_MULTIPLIERS: frozendict[str, float] = frozendict(
+    {
+        "": 1.0,
+        "k": 1e3,
+        "m": 1e6,
+        "g": 1e9,
+        "t": 1e12,
+    }
+)
 
 
 class InvalidSizeError(ValueError):

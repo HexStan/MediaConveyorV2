@@ -16,31 +16,34 @@ from pydantic import ValidationError
 # 任务 id 等标识符共用的合法字符集：a-z、A-Z、0-9、-、_
 ALIAS_PATTERN = re.compile(r"^[a-zA-Z0-9_\-]+$")
 
-# pydantic 错误类型 → 中文短语；未收录类型回退 pydantic 原生 msg
-_ERROR_TYPE_MESSAGES: dict[str, str] = {
-    "missing": "缺少必填字段",
-    "string_type": "应为字符串",
-    "string_pattern_mismatch": "格式不合法",
-    "string_too_short": "不能为空",
-    "int_parsing": "数值格式无效",
-    "float_parsing": "数值格式无效",
-    "int_type": "应为整数",
-    "float_type": "应为数字",
-    "int_from_float": "应为整数（不接受带小数的数值）",
-    "greater_than_equal": "不能小于 {ge}",
-    "greater_than": "必须大于 {gt}",
-    "less_than_equal": "不能大于 {le}",
-    "less_than": "必须小于 {lt}",
-    "bool_type": "应为布尔值",
-    "dict_type": "应为字典结构",
-    "model_type": "应为字典结构",
-    "list_type": "应为数组结构",
-    "finite_number": "必须为有限数字",
-    # Literal 字段（如 conflict_policy）：expected 为 pydantic 生成的取值清单
-    "literal_error": "配置值无效，允许的取值: {expected}",
-    # extra="forbid"：未知字段（拼写错误、不适配当前模式的字段）
-    "extra_forbidden": "不支持的字段",
-}
+# pydantic 错误类型 → 中文短语；未收录类型回退 pydantic 原生 msg。
+# frozendict（PEP 814）：加载期定型后只读的短语表，不可变且可哈希
+_ERROR_TYPE_MESSAGES: frozendict[str, str] = frozendict(
+    {
+        "missing": "缺少必填字段",
+        "string_type": "应为字符串",
+        "string_pattern_mismatch": "格式不合法",
+        "string_too_short": "不能为空",
+        "int_parsing": "数值格式无效",
+        "float_parsing": "数值格式无效",
+        "int_type": "应为整数",
+        "float_type": "应为数字",
+        "int_from_float": "应为整数（不接受带小数的数值）",
+        "greater_than_equal": "不能小于 {ge}",
+        "greater_than": "必须大于 {gt}",
+        "less_than_equal": "不能大于 {le}",
+        "less_than": "必须小于 {lt}",
+        "bool_type": "应为布尔值",
+        "dict_type": "应为字典结构",
+        "model_type": "应为字典结构",
+        "list_type": "应为数组结构",
+        "finite_number": "必须为有限数字",
+        # Literal 字段（如 conflict_policy）：expected 为 pydantic 生成的取值清单
+        "literal_error": "配置值无效，允许的取值: {expected}",
+        # extra="forbid"：未知字段（拼写错误、不适配当前模式的字段）
+        "extra_forbidden": "不支持的字段",
+    }
+)
 
 
 def format_validation_error(exc: ValidationError) -> str:

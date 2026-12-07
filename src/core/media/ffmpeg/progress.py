@@ -15,8 +15,8 @@ from dataclasses import dataclass
 
 from src.output.presentation import fmt_size
 
-# progress 协议的状态值 → 展示用词
-_PROGRESS_STATE = {"continue": "进行中", "end": "已完成"}
+# progress 协议的状态值 → 展示用词；frozendict（PEP 814）加载期定型后只读
+_PROGRESS_STATE = frozendict({"continue": "进行中", "end": "已完成"})
 
 # 进度字段缺失（N/A / 尚未产出）时的占位符
 _PROGRESS_PLACEHOLDER = "--"

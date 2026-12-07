@@ -86,15 +86,18 @@ class _ScanReport:
 # 处理顺序 → 排序键（ProcessOrder 的非 default 取值）：size/mtime 均为扫描
 # 时 os.stat 的现成数据，排序零额外 I/O。sorted 为稳定排序，键相同的平局
 # 保持扫描顺序，处理顺序确定且跨平台可复现。
-_ENTRY_SORT_KEYS: dict[str, Callable[[_ScanEntry], Any]] = {
-    # 相对路径字典序（大小写不敏感）：分隔符统一为 / 保证跨平台比较一致，
-    # 归一后仍相同（如 Linux 上同目录的 A.mp4 与 a.mp4）时以原文码点决胜
-    "alphabetic": lambda e: (e.rel_path.replace("\\", "/").casefold(), e.rel_path),
-    "largest_first": lambda e: -e.size,
-    "smallest_first": lambda e: e.size,
-    "newest_first": lambda e: -e.mtime,
-    "oldest_first": lambda e: e.mtime,
-}
+# frozendict（PEP 814）：加载期定型后只读的分派表，不可变且可哈希
+_ENTRY_SORT_KEYS: frozendict[str, Callable[[_ScanEntry], Any]] = frozendict(
+    {
+        # 相对路径字典序（大小写不敏感）：分隔符统一为 / 保证跨平台比较一致，
+        # 归一后仍相同（如 Linux 上同目录的 A.mp4 与 a.mp4）时以原文码点决胜
+        "alphabetic": lambda e: (e.rel_path.replace("\\", "/").casefold(), e.rel_path),
+        "largest_first": lambda e: -e.size,
+        "smallest_first": lambda e: e.size,
+        "newest_first": lambda e: -e.mtime,
+        "oldest_first": lambda e: e.mtime,
+    }
+)
 
 
 def _order_entries(entries: list[_ScanEntry], order: str) -> list[_ScanEntry]:
