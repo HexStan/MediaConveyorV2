@@ -61,6 +61,7 @@ uv run python scripts/smoke_test.py "dist/MediaConveyor-*.zip"          # 对发
 
 - 骨架范围：`main.py`、`src/app/`、`src/core/handlers/__init__.py`、`src/core/handlers/base.py`、`src/core/task_config.py`、`src/core/task_plan.py`、`src/core/types.py`、`src/fs/`、`src/output/`、`src/platform_info.py`、`src/validation.py`。改动涉及上述路径前，先读取 `SKELETON.md` 确认归属；涉及机制语义时对照上游确认。
 - 当开发要求与媒体处理领域无关、属于常驻任务工具的通用能力（调度语义、实例控制、停止信号、日志与表现设施、文件原语等）时，建议维护者先在上游 SmartArchiver 实现，再移植回本项目，避免骨架分叉。
+- 上游已绑定为只读 remote `upstream`：仅限 fetch / log / diff / show / cherry-pick 等读取与移植操作，禁止 merge 上游分支、push 至 upstream、拉取其标签；操作细则见 `SKELETON.md`。
 
 ## 测试约定（权威文档：tests/README.md）
 
