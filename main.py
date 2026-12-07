@@ -12,26 +12,15 @@
 """
 
 import argparse
-import sys
 
-from src.app import control, paths, runtime
+from src.app import paths
 
-
-def _ensure_utf8_stdio() -> None:
-    """管道/重定向场景下 stdout/stderr 默认跟随系统 ANSI 代码页，中文会直接
-    UnicodeEncodeError（如 Windows 的 cp1252）；交互控制台走 WindowsConsoleIO，
-    编码本就是 UTF-8，不受影响。此处将非 UTF-8 的流统一强制为 UTF-8，
-    与日志文件编码保持一致。冻结产物会忽略 PYTHONUTF8/PYTHONIOENCODING
-    环境变量，因此只能在入口代码处理。"""
-    for stream in (sys.stdout, sys.stderr):
-        if stream is None or not hasattr(stream, "reconfigure"):
-            continue
-        if (stream.encoding or "").lower().replace("-", "") != "utf8":
-            stream.reconfigure(encoding="utf-8")
+# lazy（PEP 810）：stop / log / run-once / start 四个子命令只走 control，
+# 不需要 runtime 的模块链（croniter、state、fs、handlers 等），首次访问名称时才加载
+lazy from src.app import control, runtime
 
 
 def main() -> None:
-    _ensure_utf8_stdio()
     # 内置 FFmpeg 前置到 PATH（仅冻结形态生效）：命令模板与 ffprobe 的裸
     # 命令名据此解析到 _internal/ffmpeg/ 下的内置版本，须先于一切子进程
     paths.ensure_bundled_ffmpeg_on_path()
