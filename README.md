@@ -44,7 +44,7 @@
 
 额外说明：
 
-- 镜像基于 `python:3.14-slim`，内置 FFmpeg 二进制版与 VAAPI/NVIDIA 驱动。
+- 镜像基于 `python:3.15-slim-trixie`，内置 FFmpeg 二进制版与 VAAPI/NVIDIA 驱动。
 - 容器内工作目录为 `/app`，所有相对路径配置均以该目录为基准。
 
 ### 方式二：便携版运行（Windows 和 macOS 环境推荐）
