@@ -22,7 +22,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "HexStan", email = "vanadir@163.com" }]
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 keywords = ["ffmpeg", "transcode", "video", "audio", "automation", "media"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -32,7 +32,6 @@ classifiers = [
     "Operating System :: Microsoft :: Windows",
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
     "Topic :: Multimedia :: Video :: Conversion",
 ]
@@ -94,14 +93,14 @@ testpaths = ["tests"]
 
 # E501 未在默认集中启用，此值供 ruff format 对齐现状
 line-length = 100
-target-version = "py314"
+target-version = "py315"
 
 [tool.ruff.lint]
 
 [tool.ruff.format]
 # 格式化遵循 Ruff Format 默认风格，显式声明项目约定；行宽沿用顶层 line-length = 100。
 #
-# target-version = "py314" 使 format 会把 `except (A, B):` 改写为 PEP 758 的
+# target-version = "py315" 使 format 会把 `except (A, B):` 改写为 PEP 758 的
 # 无括号形式 `except A, B:`（Python 3.14 起合法），此为预期行为，非 bug。
 quote-style = "double"
 # 换行符固定为 LF，与 .gitattributes 一致（"auto" 默认值会逐文件探测，混入 CRLF
@@ -140,7 +139,7 @@ search-path = ["."]
 # 平台与版本口径
 # ============================================================
 # 与 [tool.ruff] 的 target-version 保持一致。
-python-version = "3.14"
+python-version = "3.15"
 
 # 固定按 Linux 语义检查，与 CI typecheck job（ubuntu）一致，本地与 CI 口径统一：
 # POSIX 的 fcntl 能完整解析；Windows 专属代码（msvcrt / ctypes.windll）以定点
@@ -156,7 +155,7 @@ preset = "strict"
 # ============================================================
 # 注解约定
 # ============================================================
-# 1. 3.14 原生写法：内置泛型（list[str]）、X | None、PEP 695；不写
+# 1. 3.15 原生写法：内置泛型（list[str]）、X | None、PEP 695；不写
 #    `from __future__ import annotations`（PEP 649 惰性注解下无必要）；
 #    覆写方法一律加 @override。
 # 2. 配置经 Pydantic 模型在加载期校验：任务模型（src/core/task_config）、
