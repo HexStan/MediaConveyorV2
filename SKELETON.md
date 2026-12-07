@@ -38,6 +38,7 @@ tests/ 中对应上述各层的测试文件遵循同样的归属划分（app / f
 上游仓库已绑定为 remote `upstream`（`https://github.com/HexStan/SmartArchiver.git`），并配置 `remote.upstream.tagopt = --no-tags`——两仓库的版本标签命名空间冲突，不得拉取或推送标签。
 
 - 允许的操作：`git fetch upstream`、`git log upstream/dev -- <path>`、`git diff upstream/dev -- <path>`、`git show upstream/dev:<file>`、`git cherry-pick <commit>`。
+- 共享依赖（两仓库共同使用的第三方库与工具链）升级需要改动代码时，骨架归属文件的适配以上游为权威，本仓库经 `git show upstream/dev` 对照移植，不得两仓库独立适配；领域归属文件参照上游适配所体现的模式自行适配。
 - push 至 `upstream` 仅在维护者明确要求时执行（例如将本项目实现的通用骨架改动回馈上游）。
 - 禁止的操作：merge 上游分支（两仓库是刻意分叉的裁剪骨架，合并会破坏归属划分）、`git fetch upstream --tags`、向 `upstream` 推送标签。
 - 新克隆环境（CI、换机）需重新执行绑定：
