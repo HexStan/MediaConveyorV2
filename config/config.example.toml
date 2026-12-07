@@ -2,7 +2,7 @@
 # MediaConveyor 示例配置
 #
 # 本文件仅列出各配置项的中文含义、允许填写范围与默认值；
-# 行为细节、规则语法与完整教程见 README「配置向导」。
+# 行为细节与规则语法见 README「配置项详解」。
 # 用法：复制本文件为 config/config.toml，按需修改。
 # ============================================================
 
@@ -73,14 +73,6 @@ dest_dir = "/data/Videos/Final"
 # remove_source = true 时本项被忽略
 # backup_dir = "./backup"
 
-# 【选填】失败达到上限后的隔离目录（保持子目录结构）；默认不启用（失败文件永久留在源目录）
-# 范围：不得位于 source_dir / dest_dir 之内，不得与 backup_dir 相同；
-# failure_dir = "./failed"
-
-# 【选填】文件稳定性检查：等待 N 秒后复查文件大小是否变化，有变化则跳过本轮；默认 0
-# 范围：≥ 0，0 表示不检查
-# stable_duration = 5
-
 # 【选填】处理顺序：待处理文件清单确定后按何种顺序逐个处理；默认 "default"
 # 范围："default"（扫描顺序：目录名排序后深度优先遍历）
 #       "alphabetic"（按相对路径字典序，大小写不敏感）
@@ -88,6 +80,14 @@ dest_dir = "/data/Videos/Final"
 #       "newest_first"（修改时间从新到旧）/ "oldest_first"（从旧到新）
 # 大小/时间/路径相同的平局保持扫描顺序
 # process_order = "default"
+
+# 【选填】失败达到上限后的隔离目录（保持子目录结构）；默认不启用（失败文件永久留在源目录）
+# 范围：不得位于 source_dir / dest_dir 之内，不得与 backup_dir 相同；
+# failure_dir = "./failed"
+
+# 【选填】文件稳定性检查：等待 N 秒后复查文件大小是否变化，有变化则跳过本轮；默认 0
+# 范围：≥ 0，0 表示不检查
+# stable_duration = 5
 
 # 【选填】FFmpeg 单文件处理超时（秒），超时终止进程并按失败计数；默认 0
 # 范围：≥ 0，0 表示不限
@@ -100,7 +100,7 @@ output_filename = "{basename}-encoded.mp4"
 # 【必填】FFmpeg 参数模板：{input} → 源文件完整路径；{output} → 输出文件完整路径
 #（文件名由 output_filename 决定）。ffmpeg 可执行文件与预置参数（-y 覆盖输出、
 # -nostdin 禁用 stdin 等）由程序自动添加，本模板只填参数。占位符书写规则详见
-# README 第三步
+# README「FFmpeg 命令模板」一节
 ffmpeg_cmd = """
 -i {input} \
   -c:v libx265 \
@@ -137,7 +137,7 @@ ffmpeg_cmd = """
 
 # ------------------------------------------------------------
 # 过滤条件（可选）：不配置任何条件时处理源目录中的所有文件
-# 流水线语义、fnmatch 语法与媒体属性单位详见 README「配置向导」第六步
+# 流水线语义、fnmatch 语法与媒体属性单位详见 README「配置项详解」
 # ------------------------------------------------------------
 [tasks.filter]
 # 以下 patterns 均为 fnmatch 模式数组，匹配相对 source_dir 的路径（大小写不敏感）：
