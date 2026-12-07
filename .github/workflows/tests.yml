@@ -18,12 +18,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # 安装 uv 并由 uv 托管 Python 3.14（写入 UV_PYTHON），与本地开发共用同一解释器来源；
+      # 安装 uv 并由 uv 托管 Python 3.15（写入 UV_PYTHON），与本地开发共用同一解释器来源；
       # 依赖缓存默认在 GitHub 托管 runner 上开启，按 uv.lock 内容命中
-      - name: Install uv and set up Python 3.14
+      - name: Install uv and set up Python 3.15
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          python-version: '3.14'
+          python-version: '3.15'
 
       # --locked：uv.lock 与 pyproject.toml 不一致时直接失败（Dependabot uv 生态会同步更新两者）
       - name: Install dependencies
@@ -44,8 +44,8 @@ jobs:
           - ubuntu-latest
           - macos-latest
           - windows-latest
+        # 3.16 尚未正式发布，待发布后再择机添加支持
         python-version:
-          - '3.14'
           - '3.15'
 
     steps:

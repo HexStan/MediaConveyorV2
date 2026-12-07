@@ -24,11 +24,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # 安装 uv 并由 uv 托管 Python 3.14（PyInstaller 打包运行中的解释器）
-      - name: Install uv and set up Python 3.14
+      # 安装 uv 并由 uv 托管 Python 3.15（PyInstaller 打包运行中的解释器）
+      - name: Install uv and set up Python 3.15
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          python-version: '3.14'
+          python-version: '3.15'
 
       # dev 组提供打包后 E2E 测试所需的 pytest（钉版本，替代裸 pip install pytest）；
       # build 与 dev 组均含 runtime，并集安装
