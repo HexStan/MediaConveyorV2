@@ -50,6 +50,11 @@
 ### 方式二：便携版运行（Windows 和 macOS 环境推荐）
 
 1. 在 [Release 页面](https://github.com/HexStan/MediaConveyorV2/releases) 中根据平台下载最新版本的程序包。
+
+   > 由于 GitHub macOS Runner 资源紧张，现暂停提供 macOS 平台便携版，期间 macOS 用户可参照下文「基于源码构建便携版的方式」自行构建。
+   >
+   > 注意：由于已经没有 macOS 环境可用于测试，不保证在该平台上的可用性。
+
 2. 将程序包解压缩至系统中。
 3. 参考程序包内置的 `config.example.toml` 编写 `config.toml`。
 4. 选择运行方式（以 Windows 为例）：

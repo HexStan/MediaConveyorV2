@@ -106,7 +106,7 @@ Docker 镜像的构建与推送由 CI（`.github/workflows/docker-publish.yml`�
 
 打包版可执行文件由 CI 自动构建，Agent 只需保证第 4–5 步完成：
 
-- 正式版：Release 创建（第 5 步）后，`.github/workflows/executable-release.yml` 自动构建 Windows/macOS × AMD64/ARM64 四个平台的 zip（内置 rclone）并附加至该 Release 的 Assets。
+- 正式版：Release 创建（第 5 步）后，`.github/workflows/executable-release.yml` 自动构建 Windows × AMD64/ARM64 的 zip（内置 FFmpeg）并附加至该 Release 的 Assets。
 - 开发版：任意分支推送带 `-dev` 后缀的 version 变更时，`.github/workflows/executable-dev.yml` 自动构建，产物仅输出至工作流 Artifacts（不发布）。
 - 确认构建成功：`gh run list --workflow=executable-release.yml --limit 1`（或 `executable-dev.yml`）；失败时报告维护者。
 

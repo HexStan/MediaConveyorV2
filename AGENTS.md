@@ -69,7 +69,7 @@ uv run python scripts/smoke_test.py "dist/MediaConveyor-*.zip"          # 对发
 
 ## 平台与版本约束
 
-- Python 3.15+。CI 测试矩阵为 ubuntu + macos + windows × Python 3.15。
+- Python 3.15+。CI 测试矩阵为 ubuntu + windows × Python 3.15。
 - 代码必须保持跨平台；Docker 运行环境基于 Debian，带 VAAPI/NVIDIA GPU 驱动与静态构建的 FFmpeg。
 
 ## 提交与发布（权威文档：RELEASE-GUIDE.md）
