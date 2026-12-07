@@ -60,8 +60,8 @@ dev = [
     # Pyrefly 的版本策略见下方 [tool.pyrefly] 头部注释
     "pyrefly==1.5.1",
     # typeshed 官方存根：psutil / croniter 未自带 py.typed，补齐后参与类型检查
-    "types-psutil==7.2.2.20261111",
-    "types-croniter==6.2.4.20261118",
+    "types-psutil==7.2.2.20261122",
+    "types-croniter==6.2.4.20261122",
     # humanize / pydantic 自带 py.typed
 ]
 # 可执行文件构建：scripts/build_executable.py 需要 PyInstaller（含 runtime）
