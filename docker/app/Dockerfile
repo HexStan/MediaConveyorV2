@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM python:3.14-slim-trixie
+FROM python:3.15-slim-trixie
 
 # 设置环境变量，确保 Python 输出不被缓冲，以便日志能实时显示
 ENV PYTHONUNBUFFERED=1
