@@ -4,7 +4,7 @@
 
 - 本项目由两部分组成：上游 SmartArchiver 的常驻任务骨架（调度、实例控制、工程化设施），与本项目自实现的媒体处理领域功能（目录监听 + FFmpeg 处理，领域实现源自 MediaConveyor V1）。
 - 本文档以粗粒度划分骨架与领域自实现的边界。划分以机制归属为准，不追代码逐行一致；领域字段级迭代不应改变归属结论，本文档无需随之更新。
-- 上游仓库位于本地同级目录 `../SmartArchiver`，并已绑定为只读 remote `upstream`（对照与移植操作见「上游对照与移植」）。改动骨架部分的机制语义前，须对照上游确认。
+- 上游仓库位于本地同级目录 `../SmartArchiver`，并已绑定为 remote `upstream`（对照与移植操作见「上游对照与移植」）。改动骨架部分的机制语义前，须对照上游确认。
 
 ## 归属总览
 
@@ -35,10 +35,11 @@ tests/ 中对应上述各层的测试文件遵循同样的归属划分（app / f
 
 ## 上游对照与移植
 
-上游仓库已绑定为只读 remote `upstream`（`https://github.com/HexStan/SmartArchiver.git`），并配置 `remote.upstream.tagopt = --no-tags`——两仓库的版本标签命名空间冲突，禁止拉取上游标签。
+上游仓库已绑定为 remote `upstream`（`https://github.com/HexStan/SmartArchiver.git`），并配置 `remote.upstream.tagopt = --no-tags`——两仓库的版本标签命名空间冲突，不得拉取或推送标签。
 
 - 允许的操作：`git fetch upstream`、`git log upstream/dev -- <path>`、`git diff upstream/dev -- <path>`、`git show upstream/dev:<file>`、`git cherry-pick <commit>`。
-- 禁止的操作：merge 上游分支（两仓库是刻意分叉的裁剪骨架，合并会破坏归属划分）、push 至 `upstream`、`git fetch upstream --tags`。
+- push 至 `upstream` 仅在维护者明确要求时执行（例如将本项目实现的通用骨架改动回馈上游）。
+- 禁止的操作：merge 上游分支（两仓库是刻意分叉的裁剪骨架，合并会破坏归属划分）、`git fetch upstream --tags`、向 `upstream` 推送标签。
 - 新克隆环境（CI、换机）需重新执行绑定：
 
   ```bash
