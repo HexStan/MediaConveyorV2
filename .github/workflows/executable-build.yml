@@ -15,10 +15,11 @@ jobs:
             target: windows-amd64
           - os: windows-11-arm
             target: windows-arm64
-          - os: macos-26-intel
-            target: macos-amd64
-          - os: macos-latest
-            target: macos-arm64
+          # macOS Runner 资源紧张、排队严重，暂缓启用
+          # - os: macos-26-intel
+          #   target: macos-amd64
+          # - os: macos-latest
+          #   target: macos-arm64
 
     steps:
       - name: Checkout repository
