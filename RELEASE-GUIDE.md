@@ -7,6 +7,7 @@
 - 提交信息遵循 Conventional Commits + 中文描述，可带 scope，如 `fix: 修复规则匹配对于目录的逻辑缺陷`、`feat(config): 将 conflict_policy 改为选填并默认 "skip"`。常用类型：`feat` / `fix` / `docs` / `refactor` / `test` / `chore` / `ci`；拿不准时参考 `git log` 近期风格。
 - 版本号只写在根目录 `pyproject.toml` 的 `[project].version` 字段（单值）：`[x].[y].[z]` 为正式版，带 `-dev` 后缀为开发版。
 - `gh` CLI 已认证（HexStan），创建 Release 与触发工作流均通过 `gh` 完成。
+- 本仓库绑定有 `upstream`（上游 SmartArchiver）remote，`gh` 会优先以其解析默认仓库，导致命令查到上游仓库的运行。因此，所有 `gh` 命令必须显式带 `-R HexStan/MediaConveyorV2` 指定本仓库。
 - 流程开始前先同步与验证：
 
   ```bash
@@ -79,7 +80,7 @@
 标题为 `vX.Y.Z`，注记为 CHANGELOG 对应小节去掉 `## [x.y.z] - 日期` 标题行后的正文。
 
 ```bash
-gh release create vX.Y.Z --title "vX.Y.Z" --notes-file release_notes.md
+gh release create vX.Y.Z -R HexStan/MediaConveyorV2 --title "vX.Y.Z" --notes-file release_notes.md
 ```
 
 - 注记可先写入仓库根的临时文件 `release_notes.md`（勿提交，用后删除），提取命令见附录 B。
@@ -92,8 +93,7 @@ gh release create vX.Y.Z --title "vX.Y.Z" --notes-file release_notes.md
 Docker 镜像的构建与推送由 CI（`.github/workflows/docker-publish.yml`）完成，Agent 只需保证提交已推送：
 
 - 分支与版本 tag 均已在第 4 步一并推送，本步无需再推送。
-- CI 触发条件：推送且 `pyproject.toml` 的 version 字段相对上次推送有变更（任意分支均触发；`pyproject.toml` 的其他变更——如 Dependabot 依赖更新——不会触发）。若本次推送未变更 version（补发场景），手动触发：`gh workflow run docker-publish.yml --ref <分支名>`。
-- 确认构建成功：`gh run list --workflow=docker-publish.yml --limit 1`（或 `gh run watch`）；失败时报告维护者。
+- CI 触发条件：推送且 `pyproject.toml` 的 version 字段相对上次推送有变更（任意分支均触发；`pyproject.toml` 的其他变更——如 Dependabot 依赖更新——不会触发）。若本次推送未变更 version（补发场景），手动触发：`gh workflow run docker-publish.yml -R HexStan/MediaConveyorV2 --ref <分支名>`。
 
 构建以仓库根为 context（`docker build -f docker/app/Dockerfile .`），产物推送至 GHCR（镜像名 = 仓库名全小写）：
 
@@ -108,7 +108,6 @@ Docker 镜像的构建与推送由 CI（`.github/workflows/docker-publish.yml`�
 
 - 正式版：Release 创建（第 5 步）后，`.github/workflows/executable-release.yml` 自动构建 Windows × AMD64/ARM64 的 zip（内置 FFmpeg）并附加至该 Release 的 Assets。
 - 开发版：任意分支推送带 `-dev` 后缀的 version 变更时，`.github/workflows/executable-dev.yml` 自动构建，产物仅输出至工作流 Artifacts（不发布）。
-- 确认构建成功：`gh run list --workflow=executable-release.yml --limit 1`（或 `executable-dev.yml`）；失败时报告维护者。
 
 ## 附录 A：CHANGELOG.md 格式
 
