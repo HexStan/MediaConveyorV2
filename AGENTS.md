@@ -1,5 +1,3 @@
-# AGENTS.md
-
 MediaConveyor 是监听目录并调用 FFmpeg 处理音视频文件的自动化工具：源目录树 + 配置 → 目标目录树 + SQLite 状态库。仓库文档、用户可见的日志与错误信息一律使用中文；提交信息用 Conventional Commits + 中文描述（如 `fix: 修复过滤条件对空 patterns 的判定缺陷`）。
 
 ## 代码规范性要求
@@ -8,7 +6,6 @@ MediaConveyor 是监听目录并调用 FFmpeg 处理音视频文件的自动化�
 
   - 大胆增/删/改写模块，以保持低耦合、高内聚，避免出现补丁式代码。
   - 允许引入新库，不要为了“不增加依赖”而频繁自己造轮子。
-
 - 如果：
 
   - 不确定某个功能应该使用何种方案来实现
@@ -40,19 +37,19 @@ uv run --group build python scripts/build_executable.py                 # 构建
 uv run python scripts/smoke_test.py "dist/MediaConveyor-*.zip"          # 对发行 zip 做冒烟检查（包结构 + 入口与内置 FFmpeg 可运行）
 ```
 
-## 类型检查（权威配置：pyproject.toml 的 [tool.pyrefly]）
+## 类型检查
 
-- 详见 `pyproject.toml` 中 `[tool.pyrefly]` 的注释。
+- 详见 `pyproject.toml` 中 `[tool.pyrefly]` 部分的注释。
 
 ## 架构速览
 
-- 运行入口：`main.py` 仅 CLI 解析与分发；运行路径在 `src/app/runtime.py`，start/log/stop/run-once 子命令在 `src/app/control.py`。
+- 运行入口：`main.py` 仅 CLI 解析与分发；运行路径在 `src/app/runtime.py`，`start` / `log` / `stop` / `run-once` 子命令在 `src/app/control.py`。
 - 加载期：`src/app/config.py` 的 `ConfigManager`（Pydantic）完成仅凭配置即可判定的校验；任务配置模型与过滤模型在 `src/core/task_config.py`，逐任务校验在 `src/core/task_plan.py` 的 `resolve_tasks()`。
 - 运行期：处理器在 `src/core/handlers/`（基类 `BaseTaskHandler` 只做模板方法编排，`create_handler` / `process_task` 为装配入口）。
 - 领域层：`src/core/media/` —— `parsing.py`（配置值解析）、`probe.py`（ffprobe 封装）、`filter.py`（文件过滤与媒体匹配）、`ffmpeg/`（`command` 命令组装、`progress` 进度协议、`execute` 子进程托管）。
 - 状态库：`src/core/state.py` 的 `StateManager`（SQLite）是防重复处理、失败计数与 fallback 切换的唯一依据。
 - 底层：本地文件 I/O 原语在 `src/fs/`（仅标准库）；共享校验基建 `src/validation.py`（仅 pydantic）；共享平台探测 `src/platform_info.py`（唯一入口）。
-- `AppContext`（`src/app/context.py`）是全局单例，logger / state 经 `AppContext.get()` 获取。
+- `AppContext`（`src/app/context.py`）是全局单例，`logger` / `state` 经 `AppContext.get()` 获取。
 - 依赖方向必须无环：`app/` 可依赖全部；`core/` → `fs/`、`output/`、`core.media`；`output/` → `fs/`；领域包不得依赖 `app/` 装配模块，需要 app 层能力时由组合根注入（例外：`AppContext`、`app.paths` 等叶子助手；`TYPE_CHECKING` 下的类型级 import 不构成违规）。
 
 ## 上游骨架（SmartArchiver）
@@ -60,20 +57,21 @@ uv run python scripts/smoke_test.py "dist/MediaConveyor-*.zip"          # 对发
 本项目由上游仓库 SmartArchiver（本地同级目录 `../SmartArchiver`）的常驻任务骨架裁剪而来，媒体领域功能自 MediaConveyor V1 移植；骨架逻辑与自实现逻辑的划分见 `SKELETON.md`。
 
 - 骨架范围：`main.py`、`src/app/`、`src/core/handlers/__init__.py`、`src/core/handlers/base.py`、`src/core/task_config.py`、`src/core/task_plan.py`、`src/core/types.py`、`src/fs/`、`src/output/`、`src/platform_info.py`、`src/validation.py`。改动涉及上述路径前，先读取 `SKELETON.md` 确认归属；涉及机制语义时对照上游确认。
-- 当开发要求与媒体处理领域无关、属于常驻任务工具的通用能力（调度语义、实例控制、停止信号、日志与表现设施、文件原语等）时，可先行在本项目实现，但须提醒维护者：该改动属通用骨架能力，宜回馈上游 SmartArchiver，避免骨架分叉。
-- 上游已绑定为 remote `upstream`：仅限 fetch / log / diff / show / cherry-pick 等读取与移植操作；禁止 merge 上游分支、拉取或推送标签；仅当维护者明确要求时方可 push 分支至 upstream；操作细则见 `SKELETON.md`。
+- 当开发要求与媒体处理领域无关、属于常驻任务工具的通用能力（调度语义、实例控制、停止信号、日志与表现设施、文件原语等）时，可先行在本项目实现，但须建议维护者回馈上游 SmartArchiver，避免骨架分叉。
+- 上游已绑定为 `upstream`：仅限 `fetch` / `log` / `diff` / `show` / `cherry-pick` 等读取与移植操作；禁止 `merge` 上游分支、拉取或推送标签；仅当维护者明确要求时方可 `push` 分支至 `upstream`；操作细则见 `SKELETON.md`。
+- 相对上游的初始分叉点为 `b482bc69` （包含），此前的提交均属于上游仓库，其后才是本项目的历史。
 
-## 测试约定（权威文档：tests/README.md）
+## 测试约定
 
 详见 `tests/README.md`。
 
 ## 平台与版本约束
 
-- Python 3.15+。CI 测试矩阵为 ubuntu + windows × Python 3.15。
+- Python 3.15+。CI 测试矩阵为 Ubuntu + Windows × Python 3.15。
 - 代码必须保持跨平台；Docker 运行环境基于 Debian，带 VAAPI/NVIDIA GPU 驱动与静态构建的 FFmpeg。
 
-## 提交与发布（权威文档：RELEASE-GUIDE.md）
+## 提交与发布（权威文档：`RELEASE-GUIDE.md`）
 
 - 仅当维护者主动要求时执行对应流程，不得自行提交、推送或发布：
-  - 要求提交变更 → 执行 RELEASE-GUIDE.md 的提交流程（前置：仓库存在未提交的变更）。
-  - 要求发布版本 → 执行 RELEASE-GUIDE.md 的发布流程（前置：`pyproject.toml` 的 version 字段存在未提交的变更）。
+  - 要求提交变更 → 执行 `RELEASE-GUIDE.md` 的提交流程（前置：仓库存在未提交的变更）。
+  - 要求发布版本 → 执行 `RELEASE-GUIDE.md` 的发布流程（前置：`pyproject.toml` 的 `version` 字段存在未提交的变更）。
